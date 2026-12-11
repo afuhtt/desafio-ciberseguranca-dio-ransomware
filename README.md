@@ -137,7 +137,7 @@ copy dist\decrypt.exe site\decrypt.exe
 
 Ativei um segundo adaptador de rede e coloquei no modo NAT em cada máquina, então criei um servidor HTTP utilizando o comando `python -m http.server 8000` para disponibilizar os arquivos do host e permitir que fossem acessados e transferidos pela VM através do navegador. Vou utilizá-lo como se fosse o domínio do site falso. Neste ponto, o meu PC está atuando como o servidor/hospedeiro do site por causa do server Python.
 
-![Servidor HTTP com o site falso no ar](images/foto01.png)
+![Servidor HTTP com o site falso no ar](images/01.png)
 
 ---
 
@@ -147,7 +147,7 @@ Agora é hora de pôr em prática: testar. Iniciei as duas máquinas para este d
 
 Simulando um redirecionamento de um alvo para o site falso, abri o Internet Explorer em `http://10.0.2.2:8000/build/site`, onde o site está "hospedado", e então apertei no botão de download para baixar a "atualização". Baixei e executei.
 
-![Site falso e download da "atualização"](images/foto02.png)
+![Site falso e download da "atualização"](images/02.png)
 
 Apesar de todo o desenvolvimento e da preparação do ambiente, a etapa final do teste **não ocorreu como planejado**. Após baixar o executável pela VM e executá-lo no Windows 7, obtive um erro: o binário exigia o **Visual C++ Redistributable for Visual Studio 2015-2019 (x64)**, que não vem por padrão no Windows 7. Tentativa após tentativa, não consegui instalá-lo, pois a minha imagem do Windows 7 não possuía a SP1 — requisito do próprio redistribuível — e, mesmo buscando alternativas, a instalação não foi concluída. Com isso, o `.exe` nunca chegou a ser executado de fato na máquina alvo, e as etapas de pós-exploração não puderam ser validadas em ambiente real.
 
